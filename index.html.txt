@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معركة اللمبة الواقعية | الملك ميشع</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onclick="enableAudio()">
+
+    <div class="container">
+        <div id="bulbContainer" class="bulb-box">
+            <svg class="bulb-svg" viewBox="0 0 100 150">
+                <path class="bulb-glass" d="M50 10a40 40 0 0 0-40 40c0 18 10 32 20 40l5 30h30l5-30c10-8 20-22 20-40a40 40 0 0 0-40-40z"/>
+                <path class="filament" d="M40 110V80a10 10 0 0 1 20 0v30M45 85h10"/>
+                <path fill="#777" d="M35 120h30v10H35zM38 132h24v8H38zM42 142h16v6H42z"/>
+            </svg>
+        </div>
+
+        <button id="toggleBtn" class="btn-toggle">تشغيل (OFF)</button>
+
+        <div class="stats-container">
+            <div class="stat-eye cyan">
+                <span class="label">الآن</span>
+                <span id="currentVisitors" class="value">0</span>
+            </div>
+            <div class="stat-eye orange">
+                <span class="label">إجمالي الزوار</span>
+                <span id="totalVisitors" class="value">0</span>
+            </div>
+            <div class="stat-eye purple">
+                <span class="label">الضغطات</span>
+                <span id="toggleCount" class="value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

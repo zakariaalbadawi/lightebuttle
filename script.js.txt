@@ -1,0 +1,62 @@
+// بيانات Firebase (استبدلها ببياناتك)
+const firebaseConfig = {
+  apiKey: "AIzaSyCHfuF-ZV41TG5m7t-Bx5fnDesKXfAeWuQ",
+  authDomain: "lighit77-e13a8.firebaseapp.com",
+  databaseURL: "https://lighit77-e13a8-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "lighit77-e13a8",
+  storageBucket: "lighit77-e13a8.firebasestorage.app",
+  messagingSenderId: "1096313278649",
+  appId: "1:1096313278649:web:cbd944bc6a819ca9d8cb68",
+  measurementId: "G-TCYC4W6XGC"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const body = document.body;
+const btn = document.getElementById('toggleBtn');
+const bulbContainer = document.getElementById('bulbContainer');
+const clickSound = new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+
+let rapidClicks = 0;
+
+// مراقبة حالة اللمبة للجميع
+db.ref('bulbStatus').on('value', (snap) => {
+    const isOn = snap.val();
+    if (isOn) {
+        body.classList.add('light-on');
+        btn.classList.add('active');
+        btn.innerText = "إطفاء (ON)";
+    } else {
+        body.classList.remove('light-on');
+        btn.classList.remove('active');
+        btn.innerText = "تشغيل (OFF)";
+    }
+});
+
+// عند الضغط على الزر
+btn.addEventListener('click', () => {
+    clickSound.play();
+    const newState = !btn.classList.contains('active');
+    db.ref('bulbStatus').set(newState);
+    if (newState) db.ref('globalToggleCount').transaction(c => (c || 0) + 1);
+});
+
+// تحديث العدادات اللحظية
+db.ref('globalToggleCount').on('value', s => document.getElementById('toggleCount').innerText = s.val() || 0);
+db.ref('totalVisitors').transaction(c => (c || 0) + 1, (err, comm, snap) => {
+    document.getElementById('totalVisitors').innerText = snap.val();
+});
+
+// عداد المتصلين الآن
+const onlineRef = db.ref('online_users');
+db.ref('.info/connected').on('value', snap => {
+    if (snap.val()) {
+        const myRef = onlineRef.push();
+        myRef.onDisconnect().remove();
+        myRef.set(true);
+    }
+});
+onlineRef.on('value', s => document.getElementById('currentVisitors').innerText = s.numChildren());
+
+function enableAudio() { clickSound.play().then(() => clickSound.pause()); }
